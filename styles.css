@@ -70,23 +70,18 @@ body {
 /* Geschenk-Button als Overlay */
 .gift-button {
     position: absolute;
-    bottom: 8%;
-    left: 50%;
+    top: 18%; /* oder deine gewünschte Position */
+    left: 30%;
     transform: translateX(-50%);
-    width: 72px;
-    height: 72px;
-    border-radius: 999px;
-    border: 3px solid #ffffff;
-    background: linear-gradient(135deg, #ff4b8b, #ff914d);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+    /* Button-Optik entfernen */
+    background: none;
+    border: none;
+    box-shadow: none;
     text-decoration: none;
-    font-size: 2rem;
-    box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.18),
-        0 0 0 6px rgba(255, 255, 255, 0.6);
-    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, filter 0.15s ease-out;
+
+    /* Größe des Icons anpassen */
+    font-size: 3rem; /* kannst du ändern: 2rem, 4rem usw. */
     cursor: pointer;
 }
 
