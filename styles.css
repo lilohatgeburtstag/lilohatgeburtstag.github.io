@@ -1,0 +1,141 @@
+/* Grundlayout */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #ffe6f2, #ffd3a4);
+    min-height: 100vh;
+    color: #222222;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+/* Karte in der Mitte */
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 1.5rem;
+    padding: 1.75rem 1.5rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card h1 {
+    font-size: 1.7rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 0.98rem;
+    color: #555555;
+    margin-bottom: 1.5rem;
+}
+
+/* Bild und Geschenk-Icon */
+.image-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 1.3rem;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Geschenk-Button als Overlay */
+.gift-button {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    border: 3px solid #ffffff;
+    background: linear-gradient(135deg, #ff4b8b, #ff914d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 2rem;
+    box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.18),
+        0 0 0 6px rgba(255, 255, 255, 0.6);
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, filter 0.15s ease-out;
+    cursor: pointer;
+}
+
+.gift-button:active {
+    transform: translateX(-50%) scale(0.95);
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.2),
+        0 0 0 4px rgba(255, 255, 255, 0.5);
+    filter: brightness(0.95);
+}
+
+/* Fokuszustand für Tastaturbedienung */
+.gift-button:focus-visible {
+    outline: 3px solid #222222;
+    outline-offset: 4px;
+}
+
+/* Hinweistext */
+.hint {
+    font-size: 0.9rem;
+    color: #777777;
+    margin-top: 1.4rem;
+}
+
+/* Responsiveness für etwas größere Geräte */
+@media (min-width: 480px) {
+    .card {
+        padding: 2rem 2rem 2.2rem;
+    }
+
+    .card h1 {
+        font-size: 1.9rem;
+    }
+
+    .subtitle {
+        font-size: 1.02rem;
+    }
+
+    .image-wrapper {
+        max-width: 360px;
+    }
+}
+
+/* Responsiveness für schmalere Geräte */
+@media (max-width: 360px) {
+    .gift-button {
+        width: 60px;
+        height: 60px;
+        font-size: 1.7rem;
+        bottom: 6%;
+    }
+}
